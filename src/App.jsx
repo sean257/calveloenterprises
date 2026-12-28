@@ -16,12 +16,15 @@ import BusinessDevelopment from "./pages/BusinessDevelopment";
 import DigitalTransformation from "./pages/DigitalTransformation";
 import WebDevelopment from "./pages/WebDevelopment";
 import CyberSecurity from "./pages/CyberSecurity";
+import CaseStudies from "./pages/CaseStudies";
+import { HAS_CASE_STUDIES } from "./caseStudies";
 import BookCallButton from "./components/BookCallButton";
 
 const PAGE_TO_PATH = {
   home: "/",
   services: "/services",
   industries: "/industries",
+  "case-studies": "/case-studies",
   about: "/about",
   faq: "/faq",
   "ai-training": "/ai-training",
@@ -106,6 +109,16 @@ const META = {
       "business solutions by industry Zimbabwe",
       "technology for SMEs Zimbabwe",
       "consulting for mining and agriculture Zimbabwe",
+    ],
+  },
+  "case-studies": {
+    title: "Case Studies | Calvelo Enterprises",
+    description:
+      "Anonymised case studies from Calvelo Enterprises: the business and technology challenges our clients faced, what we did, and the results.",
+    keywords: [
+      "business consulting case studies Zimbabwe",
+      "digital transformation results",
+      "technology solutions Harare",
     ],
   },
   about: {
@@ -240,7 +253,9 @@ export default function App() {
   const getPageFromPath = () => {
     const pathname = window.location.pathname;
     if (pathname === "/") return "home";
-    return PATH_TO_PAGE[pathname] || "home";
+    const found = PATH_TO_PAGE[pathname];
+    if (found === "case-studies" && !HAS_CASE_STUDIES) return "home";
+    return found || "home";
   };
 
   const [page, setPage] = useState(() => getPageFromPath());
@@ -329,6 +344,7 @@ export default function App() {
       {page === "home" && <Home setPage={updatePage} />}
       {page === "services" && <Services setPage={updatePage} />}
       {page === "industries" && <Industries setPage={updatePage} />}
+      {page === "case-studies" && HAS_CASE_STUDIES && <CaseStudies setPage={updatePage} />}
       {page === "about" && <About setPage={updatePage} />}
       {page === "faq" && <Faq setPage={updatePage} />}
       {page === "ai-training" && <AiTraining setPage={updatePage} />}

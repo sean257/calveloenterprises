@@ -33,11 +33,13 @@ import {
   Mountain,
   Car,
 } from "lucide-react";
+import { HAS_CASE_STUDIES } from "./caseStudies";
 
 export const NAV = [
   { id: "home", label: "Home" },
   { id: "services", label: "Services" },
   { id: "industries", label: "Industries" },
+  ...(HAS_CASE_STUDIES ? [{ id: "case-studies", label: "Case Studies" }] : []),
   { id: "about", label: "About" },
   { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },

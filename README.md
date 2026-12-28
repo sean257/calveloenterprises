@@ -69,3 +69,11 @@ data protection and consumer law in your target markets before publishing.
 
 Swap `src/assets/logo.png` for a new file with the same name, or update the import path in
 `src/components/Logo.jsx` if you rename it.
+
+## Case studies
+
+Case studies live in `src/caseStudies.js`. Entries marked `draft: true` show only in
+`npm run dev`. While nothing is published, the Case Studies page, its nav link and the
+homepage teaser are all hidden on the live site. To publish one, fill in the real
+(anonymised) details and delete its `draft: true` line, then add
+`https://calveloenterprises.com/case-studies` to `public/sitemap.xml`.
