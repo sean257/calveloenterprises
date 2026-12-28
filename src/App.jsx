@@ -22,6 +22,7 @@ const DigitalTransformation = lazy(() => import("./pages/DigitalTransformation")
 const WebDevelopment = lazy(() => import("./pages/WebDevelopment"));
 const CyberSecurity = lazy(() => import("./pages/CyberSecurity"));
 const CaseStudies = lazy(() => import("./pages/CaseStudies"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const PAGE_TO_PATH = {
   home: "/",
@@ -228,6 +229,11 @@ const META = {
     description:
       "Read Calvelo’s privacy policy to understand how personal information is collected, used, protected, and managed on this website.",
   },
+  "not-found": {
+    title: "Page not found | Calvelo Enterprises",
+    description: "The page you were looking for could not be found.",
+    noindex: true,
+  },
   terms: {
     title: "Terms & Conditions | Calvelo",
     description:
@@ -239,6 +245,9 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Calvelo Enterprises",
+  url: SITE_URL,
+  logo: `${SITE_URL}/apple-touch-icon.png`,
+  image: `${SITE_URL}/og-image.jpg`,
   description:
     "Calvelo Enterprises provides business consulting, digital transformation, and technology solutions to support organizational growth and operational efficiency.",
   areaServed: ["Zimbabwe", "Regional markets"],
@@ -254,11 +263,12 @@ const localBusinessSchema = {
 
 export default function App() {
   const getPageFromPath = () => {
-    const pathname = window.location.pathname;
+    // Treat "/about/" like "/about"
+    const pathname = window.location.pathname.replace(/(.)\/+$/, "$1");
     if (pathname === "/") return "home";
     const found = PATH_TO_PAGE[pathname];
     if (found === "case-studies" && !HAS_CASE_STUDIES) return "home";
-    return found || "home";
+    return found || "not-found";
   };
 
   const [page, setPage] = useState(() => getPageFromPath());
@@ -303,14 +313,31 @@ export default function App() {
       keywordsTag?.remove();
     }
 
-    const canonicalUrl = `${SITE_URL}${PAGE_TO_PATH[page] || "/"}`;
-    let canonicalTag = document.querySelector('link[rel="canonical"]');
-    if (!canonicalTag) {
-      canonicalTag = document.createElement("link");
-      canonicalTag.rel = "canonical";
-      document.head.appendChild(canonicalTag);
+    // Unknown URLs: ask search engines not to index them, and give them no canonical URL
+    let robotsTag = document.querySelector('meta[name="robots"]');
+    if (meta.noindex) {
+      if (!robotsTag) {
+        robotsTag = document.createElement("meta");
+        robotsTag.name = "robots";
+        document.head.appendChild(robotsTag);
+      }
+      robotsTag.setAttribute("content", "noindex");
+    } else {
+      robotsTag?.remove();
     }
-    canonicalTag.setAttribute("href", canonicalUrl);
+
+    const canonicalUrl = `${SITE_URL}${PAGE_TO_PATH[page] || window.location.pathname}`;
+    let canonicalTag = document.querySelector('link[rel="canonical"]');
+    if (meta.noindex) {
+      canonicalTag?.remove();
+    } else {
+      if (!canonicalTag) {
+        canonicalTag = document.createElement("link");
+        canonicalTag.rel = "canonical";
+        document.head.appendChild(canonicalTag);
+      }
+      canonicalTag.setAttribute("href", canonicalUrl);
+    }
 
     [
       ["og:url", "property", canonicalUrl],
@@ -363,6 +390,7 @@ export default function App() {
           {page === "contact" && <Contact />}
           {page === "privacy" && <Privacy />}
           {page === "terms" && <Terms />}
+          {page === "not-found" && <NotFound setPage={updatePage} />}
         </Suspense>
         <section style={{ background: C.paper, padding: "32px 24px" }}>
           <div
