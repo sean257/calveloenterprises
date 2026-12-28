@@ -6,6 +6,22 @@ import { CheckCircle2, Brain, Zap, Sparkles, Workflow, Users, Shield } from "luc
 // Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
 import aiEssentialsImg from "../assets/photos/ai-essentials.webp";
 import aiAppliedTrainingImg from "../assets/photos/ai-applied-training.webp";
+import photo1454165804606_c3d57bc86b40 from "../assets/photos/unsplash-1454165804606-c3d57bc86b40.webp";
+import photo1455390582262_044cdead277a from "../assets/photos/unsplash-1455390582262-044cdead277a.webp";
+import photo1460925895917_afdab827c52f from "../assets/photos/unsplash-1460925895917-afdab827c52f.webp";
+import photo1492691527719_9d1e07e534b4 from "../assets/photos/unsplash-1492691527719-9d1e07e534b4.webp";
+import photo1503676260728_1c00da094a0b from "../assets/photos/unsplash-1503676260728-1c00da094a0b.webp";
+import photo1504384308090_c894fdcc538d from "../assets/photos/unsplash-1504384308090-c894fdcc538d.webp";
+import photo1516280440614_37939bbacd81 from "../assets/photos/unsplash-1516280440614-37939bbacd81.webp";
+import photo1516321318423_f06f85e504b3 from "../assets/photos/unsplash-1516321318423-f06f85e504b3.webp";
+import photo1522202176988_66273c2fd55f from "../assets/photos/unsplash-1522202176988-66273c2fd55f.webp";
+import photo1524758631624_e2822e304c36 from "../assets/photos/unsplash-1524758631624-e2822e304c36.webp";
+import photo1531482615713_2afd69097998 from "../assets/photos/unsplash-1531482615713-2afd69097998.webp";
+import photo1551288049_bebda4e38f71 from "../assets/photos/unsplash-1551288049-bebda4e38f71.webp";
+import photo1552664730_d307ca884978 from "../assets/photos/unsplash-1552664730-d307ca884978.webp";
+import photo1558494949_ef010cbdcc31 from "../assets/photos/unsplash-1558494949-ef010cbdcc31.webp";
+import photo1586528116311_ad8dd3c8310d from "../assets/photos/unsplash-1586528116311-ad8dd3c8310d.webp";
+import photo1611162616305_c69b3fa7fbe0 from "../assets/photos/unsplash-1611162616305-c69b3fa7fbe0.webp";
 
 const TRAINING_COURSES = [
   {
@@ -65,7 +81,7 @@ const TRAINING_COURSES = [
       "Cost reduction through intelligent automation",
       "Customer experience enhancement with AI",
     ],
-    imageUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1552664730_d307ca884978,
   },
   {
     title: "AI Essentials for the Zimbabwean Professional",
@@ -84,7 +100,7 @@ const TRAINING_COURSES = [
     ],
     bonus: "Professional Certificate of Competence in Applied AI Systems, verifiable online",
     detail: "Level: Beginner-friendly | Schedule: 4 weekly sessions or 2 half-days",
-    imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1522202176988_66273c2fd55f,
   },
   {
     title: "AI for Everyday Work",
@@ -103,7 +119,7 @@ const TRAINING_COURSES = [
     ],
     bonus: "Professional Certificate of Competence in Applied AI Systems, verifiable online",
     detail: "Level: Beginner-friendly | Schedule: 4 weekly sessions or 2 half-days",
-    imageUrl: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1455390582262_044cdead277a,
   },
   {
     title: "AI for Small Business & Entrepreneurs",
@@ -122,7 +138,7 @@ const TRAINING_COURSES = [
     ],
     bonus: "Professional Certificate of Competence in Applied AI Systems, verifiable online",
     detail: "Level: Beginner-friendly | Schedule: 4 weekly sessions or 2 half-days",
-    imageUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1552664730_d307ca884978,
   },
   {
     title: "AI Project Management",
@@ -141,7 +157,7 @@ const TRAINING_COURSES = [
     ],
     bonus: "Professional Certificate of Competence in Applied AI Systems, verifiable online",
     detail: "Level: Beginner-friendly, no ClickUp experience needed | Schedule: 4 weekly sessions or 2 half-days",
-    imageUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1552664730_d307ca884978,
   },
   {
     title: "AI for Educators",
@@ -160,7 +176,7 @@ const TRAINING_COURSES = [
     ],
     bonus: "Professional Certificate of Competence in Applied AI Systems, verifiable online",
     detail: "Level: Beginner-friendly | Schedule: 4 weekly sessions or 2 half-days",
-    imageUrl: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1503676260728_1c00da094a0b,
   },
   {
     title: "AI for Business Operations",
@@ -182,7 +198,7 @@ const TRAINING_COURSES = [
       "Session 2: Prompting for real tasks: emails, reports, summaries, planning",
       "Session 3: Verification, privacy, and your team's AI-use policy",
     ],
-    imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1522202176988_66273c2fd55f,
   },
   {
     title: "Digital Transformation for SMEs",
@@ -204,7 +220,7 @@ const TRAINING_COURSES = [
       "Session 2: Choosing and sequencing improvements",
       "Session 3: Rollout, change management, and measuring results",
     ],
-    imageUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1552664730_d307ca884978,
   },
   {
     title: "Cybersecurity Awareness for Teams",
@@ -226,7 +242,7 @@ const TRAINING_COURSES = [
       "Session 2: Accounts, devices, and data handling",
       "Session 3: Incident response and building a security culture",
     ],
-    imageUrl: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1516321318423_f06f85e504b3,
   },
   {
     title: "Data & Dashboards for Managers",
@@ -248,7 +264,7 @@ const TRAINING_COURSES = [
       "Session 2: Preparing and analyzing your data",
       "Session 3: Building and presenting a dashboard",
     ],
-    imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1551288049_bebda4e38f71,
   },
   {
     title: "Tender & Proposal Writing",
@@ -270,7 +286,7 @@ const TRAINING_COURSES = [
       "Session 2: Writing the technical and commercial response",
       "Session 3: Review, compliance checks, and submission",
     ],
-    imageUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1454165804606_c3d57bc86b40,
   },
   {
     title: "Master Claude: From First Prompt to Power User",
@@ -289,7 +305,7 @@ const TRAINING_COURSES = [
     ],
     bonus: "Professional Certificate of Competence in Applied AI Systems, verifiable online",
     detail: "Level: Best with some AI experience already",
-    imageUrl: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1504384308090_c894fdcc538d,
   },
   {
     title: "AI for Designers",
@@ -310,7 +326,7 @@ const TRAINING_COURSES = [
       "Where AI helps, and where your own eye still matters most",
     ],
     bonus: "Certificate: Attendance",
-    imageUrl: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1524758631624_e2822e304c36,
   },
   {
     title: "AI Video & Movie Creation",
@@ -331,7 +347,7 @@ const TRAINING_COURSES = [
       "A realistic view of what today’s tools can and can’t do",
     ],
     bonus: "Certificate: Attendance",
-    imageUrl: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1492691527719_9d1e07e534b4,
   },
   {
     title: "AI for Social Media & Content Creators",
@@ -352,7 +368,7 @@ const TRAINING_COURSES = [
       "Staying consistent without burning out",
     ],
     bonus: "Certificate: Attendance",
-    imageUrl: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1611162616305_c69b3fa7fbe0,
   },
   {
     title: "AI for Writers",
@@ -373,7 +389,7 @@ const TRAINING_COURSES = [
       "Avoiding the “obviously AI-written” trap",
     ],
     bonus: "Certificate: Attendance",
-    imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1522202176988_66273c2fd55f,
   },
   {
     title: "AI Music & Podcast Creation",
@@ -394,7 +410,7 @@ const TRAINING_COURSES = [
       "Practical use in ads, intros, and jingles",
     ],
     bonus: "Certificate: Attendance",
-    imageUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1516280440614_37939bbacd81,
   },
   {
     title: "AI for Presentations & Pitch Decks",
@@ -415,7 +431,7 @@ const TRAINING_COURSES = [
       "Polishing a deck without losing your own voice",
     ],
     bonus: "Certificate: Attendance",
-    imageUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1552664730_d307ca884978,
   },
   {
     title: "AI for Spreadsheets & Reports",
@@ -435,7 +451,7 @@ const TRAINING_COURSES = [
       "Simple, repeatable steps you can reuse every reporting cycle",
     ],
     bonus: "Certificate: Attendance",
-    imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1551288049_bebda4e38f71,
   },
 ];
 
@@ -454,7 +470,7 @@ const WORKSHOPS = [
       "Use automation already built into tools you own",
       "Decide when custom software is worth the investment",
     ],
-    imageUrl: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1558494949_ef010cbdcc31,
   },
   {
     title: "Cloud Collaboration with Microsoft 365 & Google Workspace",
@@ -470,7 +486,7 @@ const WORKSHOPS = [
       "Run meetings, chat, and shared documents smoothly",
       "Share files securely and keep reliable backups",
     ],
-    imageUrl: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1516321318423_f06f85e504b3,
   },
   {
     title: "Your Business Website: What It Needs to Bring in Customers",
@@ -486,7 +502,7 @@ const WORKSHOPS = [
       "Cover the search (SEO) basics that matter most",
       "Track visits and inquiries so you can improve",
     ],
-    imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1460925895917_afdab827c52f,
   },
   {
     title: "Getting Value from Fleet Tracking",
@@ -502,7 +518,7 @@ const WORKSHOPS = [
       "Read location, fuel, and driver-behavior reports",
       "Set alerts and boundaries, and act on what the data shows",
     ],
-    imageUrl: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1586528116311_ad8dd3c8310d,
   },
   {
     title: "AI Chatbots for Customer Service (new)",
@@ -519,7 +535,7 @@ const WORKSHOPS = [
       "Decide when a customer must be handed over to a person",
       "Measure whether the chatbot is actually helping",
     ],
-    imageUrl: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&h=400&fit=crop&q=80",
+    imageUrl: photo1531482615713_2afd69097998,
   },
 ];
 

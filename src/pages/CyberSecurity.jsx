@@ -363,8 +363,9 @@ export default function CyberSecurity({ setPage }) {
               >
                 <img
                   src={service.image}
-                  alt={service.imageAlt}
                   loading="lazy"
+                  decoding="async"
+                  alt={service.imageAlt}
                   style={{
                     display: "block",
                     width: "100%",

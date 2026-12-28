@@ -11,6 +11,10 @@ import {
   ScanSearch,
   ShieldCheck,
 } from "lucide-react";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import photo1461749280684_dccba630e2f6 from "./assets/photos/unsplash-1461749280684-dccba630e2f6.webp";
+import photo1550751827_4bd374c3f58b from "./assets/photos/unsplash-1550751827-4bd374c3f58b.webp";
+import photo1563013544_824ae1b704d3 from "./assets/photos/unsplash-1563013544-824ae1b704d3.webp";
 
 export const CYBER_SECURITY_SERVICES = [
   {
@@ -138,21 +142,21 @@ export const CYBER_SECURITY_ONE_OFFS = [
     name: "Security Health Check",
     description: "A fixed-scope assessment with a clear report.",
     image:
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80",
+      photo1550751827_4bd374c3f58b,
     imageAlt: "Digital network security visualization",
   },
   {
     name: "Website Security & Cleanup",
     description: "Security checks and cleanup for a compromised or vulnerable website.",
     image:
-      "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80",
+      photo1461749280684_dccba630e2f6,
     imageAlt: "Code displayed on a computer screen",
   },
   {
     name: "Emergency Incident Response",
     description: "Help to contain and investigate an active security incident.",
     image:
-      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80",
+      photo1563013544_824ae1b704d3,
     imageAlt: "Cybersecurity protection interface",
   },
 ];

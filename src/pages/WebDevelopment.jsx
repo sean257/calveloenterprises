@@ -12,6 +12,10 @@ import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import BookCallButton from "../components/BookCallButton";
 import Button from "../components/Button";
 import SectionLabel from "../components/SectionLabel";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import photo1460925895917_afdab827c52f from "../assets/photos/unsplash-1460925895917-afdab827c52f.webp";
+import photo1498050108023_c5249f4df085 from "../assets/photos/unsplash-1498050108023-c5249f4df085.webp";
+import photo1556742049_0cfed4f6a45d from "../assets/photos/unsplash-1556742049-0cfed4f6a45d.webp";
 
 const WEB_SERVICES = [
   {
@@ -61,7 +65,7 @@ const WEB_PACKAGES = [
   {
     name: "Starter Website",
     image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80",
+      photo1498050108023_c5249f4df085,
     imageAlt: "Web development workspace with a laptop",
     description:
       "A strong online foundation for businesses that need a clear, professional web presence.",
@@ -75,7 +79,7 @@ const WEB_PACKAGES = [
   {
     name: "Business Website",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+      photo1460925895917_afdab827c52f,
     imageAlt: "Business website analytics displayed on a screen",
     description:
       "A more complete website for organizations with multiple services, audiences, or lead journeys.",
@@ -90,7 +94,7 @@ const WEB_PACKAGES = [
   {
     name: "E-commerce Store",
     image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80",
+      photo1556742049_0cfed4f6a45d,
     imageAlt: "Customer completing an online purchase",
     description: "An online storefront for businesses ready to present and sell products online.",
     features: [
@@ -237,8 +241,9 @@ export default function WebDevelopment({ setPage }) {
               >
                 <img
                   src={plan.image}
-                  alt={plan.imageAlt}
                   loading="lazy"
+                  decoding="async"
+                  alt={plan.imageAlt}
                   style={{
                     display: "block",
                     width: "100%",
