@@ -1,4 +1,4 @@
-import { Truck, Sprout, HeartPulse } from "lucide-react";
+import { HardHat, Store, Briefcase } from "lucide-react";
 
 /*
   CASE STUDIES
@@ -27,57 +27,68 @@ import { Truck, Sprout, HeartPulse } from "lucide-react";
 */
 export const CASE_STUDIES = [
   {
-    id: "example-logistics",
-    draft: true,
-    icon: Truck,
-    client: "EXAMPLE: A Harare logistics company",
-    industry: "Logistics & Transport",
-    services: ["Fleet & Smart Technology", "Digital Transformation"],
-    title: "EXAMPLE: Replace with the real outcome headline",
+    id: "construction-procurement",
+    draft: true, // results to be confirmed as actual before publishing
+    icon: HardHat,
+    client: "A Harare-based construction and engineering company",
+    industry: "Construction",
+    services: ["Procurement Consulting", "Process Optimisation", "Technology Solutions"],
+    title: "Faster, more transparent procurement for a construction firm",
     challenge:
-      "Placeholder. Describe the problem the client had in one to three sentences: what was slow, costly, risky or manual.",
+      "Procurement was tracked manually. Quotations arrived in inconsistent formats, supplier delays were common, and the team had no reliable way to see which orders were still outstanding.",
     approach: [
-      "Placeholder: first thing Calvelo did",
-      "Placeholder: second thing Calvelo did",
-      "Placeholder: how it was rolled out",
+      "Reviewed the existing procurement workflow end to end",
+      "Built a centralised supplier and quotation tracking system",
+      "Introduced structured procurement reporting",
+      "Improved supplier evaluation and purchasing processes",
     ],
     results: [
-      { value: "[X]%", label: "placeholder result" },
-      { value: "[X]", label: "placeholder result" },
-      { value: "[X] wks", label: "placeholder result" },
+      { value: "35%", label: "less procurement processing time" },
+      { value: "25%", label: "faster supplier response times" },
+      { value: "40%", label: "better visibility of outstanding orders" },
     ],
   },
   {
-    id: "example-agriculture",
-    draft: true,
-    icon: Sprout,
-    client: "EXAMPLE: An agricultural producer in Mashonaland",
-    industry: "Agriculture",
-    services: ["Business Development & Consulting"],
-    title: "EXAMPLE: Replace with the real outcome headline",
-    challenge: "Placeholder. Describe the problem the client had in one to three sentences.",
-    approach: ["Placeholder: what Calvelo did", "Placeholder: what Calvelo delivered"],
+    id: "retail-digital-records",
+    draft: true, // results to be confirmed as actual before publishing
+    icon: Store,
+    client: "A growing retail and distribution SME in Harare",
+    industry: "Retail & Distribution",
+    services: ["Digital Transformation", "Technology Consulting", "Workflow Automation"],
+    title: "From scattered spreadsheets to same-day management reporting",
+    challenge:
+      "Business records were spread across spreadsheets and paper documents, so management struggled to get timely operational information to make decisions.",
+    approach: [
+      "Assessed existing business processes",
+      "Introduced centralised digital record management",
+      "Streamlined repetitive administrative workflows",
+      "Improved management reporting and access to information",
+    ],
     results: [
-      { value: "[X]", label: "placeholder result" },
-      { value: "[X]%", label: "placeholder result" },
+      { value: "50%", label: "less manual administrative work" },
+      { value: "4 hrs", label: "to produce management reports, down from 2 days" },
     ],
   },
   {
-    id: "example-healthcare",
-    draft: true,
-    icon: HeartPulse,
-    client: "EXAMPLE: A private healthcare provider",
-    industry: "Healthcare",
-    services: ["Cyber Security", "Technology Solutions"],
-    title: "EXAMPLE: Replace with the real outcome headline",
-    challenge: "Placeholder. Describe the problem the client had in one to three sentences.",
-    approach: ["Placeholder: what Calvelo did", "Placeholder: what Calvelo delivered"],
-    results: [
-      { value: "[X]", label: "placeholder result" },
-      { value: "[X]%", label: "placeholder result" },
+    id: "professional-services-growth",
+    draft: true, // results to be confirmed as actual before publishing
+    icon: Briefcase,
+    client: "An established professional services business in Bulawayo",
+    industry: "Professional Services",
+    services: ["Business Development", "Strategic Consulting", "Operational Improvement"],
+    title: "A clear growth strategy and leaner operations",
+    challenge:
+      "Growth had slowed, internal processes were inefficient, and the business had limited visibility of new market opportunities.",
+    approach: [
+      "Conducted a business performance assessment",
+      "Identified operational bottlenecks and growth opportunities",
+      "Developed a structured business development strategy",
+      "Recommended improvements to internal workflows",
     ],
-    quote: "Placeholder quote. Only use words the client actually said and agreed to share.",
-    quoteBy: "EXAMPLE: Operations Manager",
+    results: [
+      { value: "30%", label: "more qualified business enquiries" },
+      { value: "20%", label: "improvement in operational efficiency" },
+    ],
   },
 ];
 
