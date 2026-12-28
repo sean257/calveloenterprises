@@ -3,6 +3,9 @@ import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import SectionLabel from "../components/SectionLabel";
 import Button from "../components/Button";
 import { CheckCircle2, Brain, Zap, Sparkles, Workflow, Users, Shield } from "lucide-react";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import aiEssentialsImg from "../assets/photos/ai-essentials.webp";
+import aiAppliedTrainingImg from "../assets/photos/ai-applied-training.webp";
 
 const TRAINING_COURSES = [
   {
@@ -22,8 +25,7 @@ const TRAINING_COURSES = [
       "Building organizational AI capability",
       "Creating and executing an AI adoption roadmap",
     ],
-    imageUrl:
-      "https://i.postimg.cc/qBQt9vD9/Artificial-Intelligence-Course-in-Kerala-A-Guide-for-Learners.jpg",
+    imageUrl: aiEssentialsImg,
   },
   {
     title: "Practical, Applied Training for AI",
@@ -43,8 +45,7 @@ const TRAINING_COURSES = [
       "Building sustainable AI habits in your work",
       "Practical problem-solving with AI tools",
     ],
-    imageUrl:
-      "https://i.postimg.cc/nVTs6hS5/Artificial-Intelligence-Classroom-Learning-AI-Machine-Learning-Training-for-Students.jpg",
+    imageUrl: aiAppliedTrainingImg,
   },
   {
     title: "AI for Small Business & Entrepreneurs",
@@ -786,7 +787,7 @@ export default function AiTraining({ setPage }) {
                     style={{
                       fontSize: 16,
                       fontWeight: 700,
-                      color: C.teal,
+                      color: C.tealDeep,
                       margin: 0,
                       textShadow:
                         "0 0 20px rgba(76, 175, 175, 0.5), 0 0 40px rgba(76, 175, 175, 0.25)",
@@ -898,6 +899,8 @@ export default function AiTraining({ setPage }) {
                 >
                   <img
                     src={course.imageUrl}
+                    loading="lazy"
+                    decoding="async"
                     alt={course.title}
                     style={{
                       position: "absolute",
@@ -973,7 +976,7 @@ export default function AiTraining({ setPage }) {
                       className="font-body"
                       style={{
                         fontSize: 12,
-                        color: C.teal,
+                        color: C.tealDeep,
                         marginBottom: 12,
                         fontWeight: 600,
                       }}
@@ -1151,6 +1154,8 @@ export default function AiTraining({ setPage }) {
                 >
                   <img
                     src={workshop.imageUrl}
+                    loading="lazy"
+                    decoding="async"
                     alt={workshop.title}
                     style={{
                       position: "absolute",
@@ -1343,7 +1348,7 @@ export default function AiTraining({ setPage }) {
                   style={{
                     fontSize: 28,
                     fontWeight: 700,
-                    color: C.teal,
+                    color: C.tealDeep,
                     marginBottom: 12,
                   }}
                 >

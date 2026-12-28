@@ -100,7 +100,7 @@ export default function Faq({ setPage }) {
                       style={{
                         fontSize: 30,
                         lineHeight: 1,
-                        color: C.teal,
+                        color: C.tealDeep,
                         transform: isOpen ? "rotate(45deg)" : "none",
                         transition: "transform 0.2s ease",
                         display: "inline-block",

@@ -3,6 +3,10 @@ import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import SectionLabel from "../components/SectionLabel";
 import Button from "../components/Button";
 import BookCallButton from "../components/BookCallButton";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import growthStrategyImg from "../assets/photos/growth-strategy.webp";
+import salesExcellenceImg from "../assets/photos/sales-excellence.webp";
+import partnershipsImg from "../assets/photos/partnerships.webp";
 
 const SERVICE_OFFERINGS = [
   {
@@ -16,7 +20,7 @@ const SERVICE_OFFERINGS = [
       "Growth pathway development",
       "Executive planning and decision support",
     ],
-    imageUrl: "https://i.postimg.cc/h4MJHtZ3/2026-Sales-Enablement-Trends.jpg",
+    imageUrl: growthStrategyImg,
   },
   {
     title: "Sales & Business Development Excellence",
@@ -29,7 +33,7 @@ const SERVICE_OFFERINGS = [
       "Customer acquisition strategy",
       "Proposal and tender preparation support",
     ],
-    imageUrl: "https://i.postimg.cc/HW3Jfkvq/Business.jpg",
+    imageUrl: salesExcellenceImg,
   },
   {
     title: "Strategic Partnerships & Commercial Expansion",
@@ -41,7 +45,7 @@ const SERVICE_OFFERINGS = [
       "Market expansion and entry strategy",
       "Feasibility studies and business case development",
     ],
-    imageUrl: "https://i.postimg.cc/xjgkW1Fr/The-Role-of-Corporate-Finance-in-Growth.jpg",
+    imageUrl: partnershipsImg,
   },
 ];
 
@@ -108,6 +112,8 @@ export default function BusinessDevelopment({ setPage }) {
                 >
                   <img
                     src={service.imageUrl}
+                    loading="lazy"
+                    decoding="async"
                     alt={service.title}
                     style={{
                       position: "absolute",
