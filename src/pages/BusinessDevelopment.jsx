@@ -65,6 +65,7 @@ export default function BusinessDevelopment({ setPage }) {
       <AnimatedDarkSection>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
+            as="h1"
             dark
             eyebrow="Business Development & Consulting"
             title="Commercial strategy built for growth, clarity, and measurable traction."
@@ -139,19 +140,19 @@ export default function BusinessDevelopment({ setPage }) {
                         marginBottom: 12,
                       }}
                     >
-                      <h3
+                      <h2
                         className="font-display"
                         style={{ fontWeight: 700, fontSize: 18, color: C.ink, margin: 0 }}
                       >
                         {service.title}
-                      </h3>
+                      </h2>
                       <span
                         className="font-mono"
                         style={{
                           fontSize: 10,
                           fontWeight: 700,
                           letterSpacing: "0.12em",
-                          color: C.teal,
+                          color: C.tealDeep,
                           whiteSpace: "nowrap",
                           padding: "4px 10px",
                           border: `1px solid ${C.teal}`,

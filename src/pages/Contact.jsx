@@ -151,6 +151,7 @@ export default function Contact() {
       <AnimatedDarkSection>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
+            as="h1"
             dark
             eyebrow="Contact"
             title="Let's talk about what's next."

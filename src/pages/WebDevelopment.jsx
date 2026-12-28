@@ -126,6 +126,7 @@ export default function WebDevelopment({ setPage }) {
       <AnimatedDarkSection>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "72px 24px" }}>
           <SectionLabel
+            as="h1"
             dark
             eyebrow="Web Development"
             title="Websites and digital experiences built around your business."

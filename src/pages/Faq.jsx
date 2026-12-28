@@ -48,6 +48,7 @@ export default function Faq({ setPage }) {
       <AnimatedDarkSection>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
+            as="h1"
             dark
             eyebrow="FAQ"
             title="Frequently asked questions"

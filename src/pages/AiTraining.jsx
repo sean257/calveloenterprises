@@ -647,6 +647,7 @@ export default function AiTraining({ setPage }) {
       <AnimatedDarkSection>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
+            as="h1"
             dark
             eyebrow="AI & Applied Training"
             title="Build AI capability that delivers measurable business value."
@@ -690,7 +691,7 @@ export default function AiTraining({ setPage }) {
               >
                 <div
                   className="font-display"
-                  style={{ fontSize: 36, fontWeight: 700, color: C.teal, marginBottom: 8 }}
+                  style={{ fontSize: 36, fontWeight: 700, color: C.tealDeep, marginBottom: 8 }}
                 >
                   {item.stat}
                 </div>
@@ -780,7 +781,7 @@ export default function AiTraining({ setPage }) {
                   </div>
 
                   {/* Title with Glow */}
-                  <h4
+                  <h3
                     className="font-display"
                     style={{
                       fontSize: 16,
@@ -793,7 +794,7 @@ export default function AiTraining({ setPage }) {
                     }}
                   >
                     {service.title}
-                  </h4>
+                  </h3>
 
                   {/* Description */}
                   <p
@@ -1289,12 +1290,12 @@ export default function AiTraining({ setPage }) {
               >
                 <CheckCircle2 size={24} color={C.teal} style={{ flexShrink: 0, marginTop: 2 }} />
                 <div>
-                  <h4
+                  <h3
                     className="font-display"
                     style={{ fontWeight: 700, fontSize: 16, color: C.ink, margin: "0 0 6px 0" }}
                   >
                     {item.outcome}
-                  </h4>
+                  </h3>
                   <p
                     className="font-body"
                     style={{ fontSize: 14, color: C.text, lineHeight: 1.6, margin: 0 }}
@@ -1348,7 +1349,7 @@ export default function AiTraining({ setPage }) {
                 >
                   {item.step.split(".")[0]}
                 </div>
-                <h4
+                <h3
                   className="font-display"
                   style={{
                     fontSize: 16,
@@ -1358,7 +1359,7 @@ export default function AiTraining({ setPage }) {
                   }}
                 >
                   {item.step.split(".").slice(1).join(".")}
-                </h4>
+                </h3>
                 <p
                   className="font-body"
                   style={{

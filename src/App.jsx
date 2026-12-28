@@ -1,25 +1,27 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { MessageSquareText, MessageCircle } from "lucide-react";
 import { C } from "./theme";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import Services from "./pages/Services";
-import Industries from "./pages/Industries";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Privacy from "./pages/Privacy";
-import Terms from "./pages/Terms";
-import Faq from "./pages/Faq";
-import AiTraining from "./pages/AiTraining";
-import BusinessDevelopment from "./pages/BusinessDevelopment";
-import DigitalTransformation from "./pages/DigitalTransformation";
-import WebDevelopment from "./pages/WebDevelopment";
-import CyberSecurity from "./pages/CyberSecurity";
-import CaseStudies from "./pages/CaseStudies";
 import { HAS_CASE_STUDIES } from "./caseStudies";
 import BookCallButton from "./components/BookCallButton";
 import { CONTACT } from "./data";
+
+// Home loads with the app; every other page downloads only when it is visited.
+const Services = lazy(() => import("./pages/Services"));
+const Industries = lazy(() => import("./pages/Industries"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Faq = lazy(() => import("./pages/Faq"));
+const AiTraining = lazy(() => import("./pages/AiTraining"));
+const BusinessDevelopment = lazy(() => import("./pages/BusinessDevelopment"));
+const DigitalTransformation = lazy(() => import("./pages/DigitalTransformation"));
+const WebDevelopment = lazy(() => import("./pages/WebDevelopment"));
+const CyberSecurity = lazy(() => import("./pages/CyberSecurity"));
+const CaseStudies = lazy(() => import("./pages/CaseStudies"));
 
 const PAGE_TO_PATH = {
   home: "/",
@@ -341,95 +343,104 @@ export default function App() {
 
   return (
     <div className="font-body" style={{ background: C.navy, minHeight: "100vh" }}>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Nav page={page} setPage={updatePage} />
-      {page === "home" && <Home setPage={updatePage} />}
-      {page === "services" && <Services setPage={updatePage} />}
-      {page === "industries" && <Industries setPage={updatePage} />}
-      {page === "case-studies" && HAS_CASE_STUDIES && <CaseStudies setPage={updatePage} />}
-      {page === "about" && <About setPage={updatePage} />}
-      {page === "faq" && <Faq setPage={updatePage} />}
-      {page === "ai-training" && <AiTraining setPage={updatePage} />}
-      {page === "business-development" && <BusinessDevelopment setPage={updatePage} />}
-      {page === "digital-transformation" && <DigitalTransformation setPage={updatePage} />}
-      {page === "web-development" && <WebDevelopment setPage={updatePage} />}
-      {page === "cyber-security" && <CyberSecurity setPage={updatePage} />}
-      {page === "contact" && <Contact />}
-      {page === "privacy" && <Privacy />}
-      {page === "terms" && <Terms />}
-      <section style={{ background: C.paper, padding: "32px 24px" }}>
-        <div
-          style={{
-            maxWidth: 1180,
-            margin: "0 auto",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: 20,
-          }}
-        >
-          <p
-            className="font-display"
-            style={{ color: C.ink, fontSize: 20, fontWeight: 600, margin: 0 }}
+      <main id="main-content" tabIndex={-1} style={{ outline: "none" }}>
+        <Suspense fallback={<div style={{ minHeight: "70vh", background: C.ink }} />}>
+          {page === "home" && <Home setPage={updatePage} />}
+          {page === "services" && <Services setPage={updatePage} />}
+          {page === "industries" && <Industries setPage={updatePage} />}
+          {page === "case-studies" && HAS_CASE_STUDIES && <CaseStudies setPage={updatePage} />}
+          {page === "about" && <About setPage={updatePage} />}
+          {page === "faq" && <Faq setPage={updatePage} />}
+          {page === "ai-training" && <AiTraining setPage={updatePage} />}
+          {page === "business-development" && <BusinessDevelopment setPage={updatePage} />}
+          {page === "digital-transformation" && <DigitalTransformation setPage={updatePage} />}
+          {page === "web-development" && <WebDevelopment setPage={updatePage} />}
+          {page === "cyber-security" && <CyberSecurity setPage={updatePage} />}
+          {page === "contact" && <Contact />}
+          {page === "privacy" && <Privacy />}
+          {page === "terms" && <Terms />}
+        </Suspense>
+        <section style={{ background: C.paper, padding: "32px 24px" }}>
+          <div
+            style={{
+              maxWidth: 1180,
+              margin: "0 auto",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: 20,
+            }}
           >
-            Have a project in mind? Let's talk.
-          </p>
-          <BookCallButton />
-        </div>
-      </section>
+            <p
+              className="font-display"
+              style={{ color: C.ink, fontSize: 20, fontWeight: 600, margin: 0 }}
+            >
+              Have a project in mind? Let's talk.
+            </p>
+            <BookCallButton />
+          </div>
+        </section>
+      </main>
       <Footer setPage={updatePage} />
 
-      <a
-        href={CONTACT.whatsapp}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat on WhatsApp"
-        style={{
-          position: "fixed",
-          right: 22,
-          bottom: 96,
-          width: 58,
-          height: 58,
-          borderRadius: "50%",
-          border: "none",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "linear-gradient(135deg, #25D366, #1DAE5A)",
-          color: "white",
-          boxShadow: "0 14px 30px rgba(37, 211, 102, 0.3)",
-          zIndex: 100,
-          cursor: "pointer",
-          textDecoration: "none",
-        }}
-      >
-        <MessageCircle size={24} />
-      </a>
+      <aside aria-label="Quick contact">
+        <a
+          href={CONTACT.whatsapp}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat on WhatsApp"
+          style={{
+            position: "fixed",
+            right: 22,
+            bottom: 96,
+            width: 58,
+            height: 58,
+            borderRadius: "50%",
+            border: "none",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "linear-gradient(135deg, #25D366, #1DAE5A)",
+            color: "white",
+            boxShadow: "0 14px 30px rgba(37, 211, 102, 0.3)",
+            zIndex: 100,
+            cursor: "pointer",
+            textDecoration: "none",
+          }}
+        >
+          <MessageCircle size={24} />
+        </a>
 
-      <button
-        type="button"
-        aria-label="Open FAQ bot"
-        onClick={() => updatePage("faq")}
-        style={{
-          position: "fixed",
-          right: 22,
-          bottom: 22,
-          width: 58,
-          height: 58,
-          borderRadius: "50%",
-          border: "none",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "linear-gradient(135deg, #16B8A6, #0E9184)",
-          color: "white",
-          boxShadow: "0 14px 30px rgba(22, 184, 166, 0.3)",
-          zIndex: 100,
-          cursor: "pointer",
-        }}
-      >
-        <MessageSquareText size={24} />
-      </button>
+        <button
+          type="button"
+          aria-label="Open FAQ bot"
+          onClick={() => updatePage("faq")}
+          style={{
+            position: "fixed",
+            right: 22,
+            bottom: 22,
+            width: 58,
+            height: 58,
+            borderRadius: "50%",
+            border: "none",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "linear-gradient(135deg, #16B8A6, #0E9184)",
+            color: "white",
+            boxShadow: "0 14px 30px rgba(22, 184, 166, 0.3)",
+            zIndex: 100,
+            cursor: "pointer",
+          }}
+        >
+          <MessageSquareText size={24} />
+        </button>
+      </aside>
     </div>
   );
 }

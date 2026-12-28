@@ -32,7 +32,7 @@ export default function Home({ setPage }) {
           className="rgrid"
         >
           <div className="rise">
-            <Eyebrow>From strategy to solution</Eyebrow>
+            <Eyebrow dark>From strategy to solution</Eyebrow>
             <h1
               className="font-display"
               style={{
@@ -269,7 +269,8 @@ export default function Home({ setPage }) {
                   index={i}
                   onClick={() => {
                     setPage("case-studies");
-                    setTimeout(() => document.getElementById(study.id)?.scrollIntoView(), 0);
+                    // The Case Studies page scrolls to this anchor once it has loaded.
+                    window.history.replaceState(null, "", `/case-studies#${study.id}`);
                   }}
                 />
               ))}

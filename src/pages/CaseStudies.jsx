@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { C } from "../theme";
 import { VISIBLE_CASE_STUDIES } from "../caseStudies";
 import AnimatedDarkSection from "../components/AnimatedDarkSection";
@@ -6,11 +7,19 @@ import Button from "../components/Button";
 import { CaseStudyDetail } from "../components/CaseStudyCard";
 
 export default function CaseStudies({ setPage }) {
+  // Support links straight to one case study, e.g. /case-studies#construction-procurement
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
       <AnimatedDarkSection>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
+            as="h1"
             dark
             eyebrow="Case studies"
             title="Real problems, practical solutions."

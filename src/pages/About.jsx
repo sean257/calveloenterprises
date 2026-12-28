@@ -17,6 +17,7 @@ export default function About({ setPage }) {
       <AnimatedDarkSection>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
+            as="h1"
             dark
             eyebrow="About Calvelo"
             title="From strategy to solution."
@@ -54,7 +55,7 @@ export default function About({ setPage }) {
             </p>
           </div>
           <div style={{ background: C.ink, borderRadius: 18, padding: 30 }}>
-            <Eyebrow>Mission</Eyebrow>
+            <Eyebrow dark>Mission</Eyebrow>
             <p className="font-body" style={{ fontSize: 15.5, color: C.white, lineHeight: 1.75 }}>
               To empower businesses through strategic consulting, innovative technology solutions,
               and operational excellence, delivering measurable value, enhancing competitiveness,

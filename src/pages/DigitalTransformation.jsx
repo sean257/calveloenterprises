@@ -114,6 +114,7 @@ export default function DigitalTransformation({ setPage }) {
       <AnimatedDarkSection>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
+            as="h1"
             dark
             eyebrow="Digital Transformation"
             title="Turn process friction into smooth, scalable growth."
@@ -188,19 +189,19 @@ export default function DigitalTransformation({ setPage }) {
                         marginBottom: 12,
                       }}
                     >
-                      <h3
+                      <h2
                         className="font-display"
                         style={{ fontWeight: 700, fontSize: 18, color: C.ink, margin: 0 }}
                       >
                         {service.title}
-                      </h3>
+                      </h2>
                       <span
                         className="font-mono"
                         style={{
                           fontSize: 10,
                           fontWeight: 700,
                           letterSpacing: "0.12em",
-                          color: C.teal,
+                          color: C.tealDeep,
                           whiteSpace: "nowrap",
                           padding: "4px 10px",
                           border: `1px solid ${C.teal}`,
@@ -287,7 +288,7 @@ export default function DigitalTransformation({ setPage }) {
                 border: `1px solid rgba(76,175,175,0.18)`,
               }}
             >
-              <h3
+              <h2
                 className="font-display"
                 style={{
                   fontSize: "clamp(28px, 4vw, 40px)",
@@ -297,7 +298,7 @@ export default function DigitalTransformation({ setPage }) {
                 }}
               >
                 Build it. Launch it. License it.
-              </h3>
+              </h2>
               <p className="font-body" style={{ fontSize: 15, color: C.text, margin: 0, maxWidth: 760, lineHeight: 1.7 }}>
                 Once your processes are mapped, we can build the website or software you need and supply the licenses to run it.
               </p>
@@ -357,7 +358,7 @@ export default function DigitalTransformation({ setPage }) {
                         gap: 12,
                       }}
                     >
-                      <h4
+                      <h3
                         className="font-display"
                         style={{
                           fontSize: 18,
@@ -368,7 +369,7 @@ export default function DigitalTransformation({ setPage }) {
                         }}
                       >
                         {service.title}
-                      </h4>
+                      </h3>
                       <span
                         className="font-mono"
                         style={{
@@ -449,7 +450,7 @@ export default function DigitalTransformation({ setPage }) {
             >
               Ready to transform your operations?
             </p>
-            <h3
+            <h2
               className="font-display"
               style={{
                 fontSize: "clamp(28px, 4vw, 38px)",
@@ -459,7 +460,7 @@ export default function DigitalTransformation({ setPage }) {
               }}
             >
               Build a smarter digital foundation for growth.
-            </h3>
+            </h2>
             <Button tone="gold" onClick={() => go("contact")}>
               Start Your Transformation
             </Button>
