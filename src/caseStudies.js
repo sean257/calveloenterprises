@@ -28,7 +28,6 @@ import { HardHat, Store, Briefcase } from "lucide-react";
 export const CASE_STUDIES = [
   {
     id: "construction-procurement",
-    draft: true, // results to be confirmed as actual before publishing
     icon: HardHat,
     client: "A Harare-based construction and engineering company",
     industry: "Construction",
@@ -50,7 +49,6 @@ export const CASE_STUDIES = [
   },
   {
     id: "retail-digital-records",
-    draft: true, // results to be confirmed as actual before publishing
     icon: Store,
     client: "A growing retail and distribution SME in Harare",
     industry: "Retail & Distribution",
@@ -71,7 +69,6 @@ export const CASE_STUDIES = [
   },
   {
     id: "professional-services-growth",
-    draft: true, // results to be confirmed as actual before publishing
     icon: Briefcase,
     client: "An established professional services business in Bulawayo",
     industry: "Professional Services",
