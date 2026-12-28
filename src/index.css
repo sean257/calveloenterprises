@@ -213,12 +213,12 @@ textarea {
 .nav-mobile-panel {
   display: block;
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-desktop-links {
     display: flex;
   }
   .nav-desktop-cta {
-    display: block;
+    display: flex;
   }
   .nav-mobile-toggle {
     display: none;

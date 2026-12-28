@@ -182,7 +182,7 @@ export default function Nav({ page, setPage }) {
             );
           })}
         </nav>
-        <div className="nav-desktop-cta" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <div className="nav-desktop-cta" style={{ alignItems: "center", gap: 8 }}>
           <BookCallButton size="sm" label="Book a call" tone="outline" />
           <Button size="sm" tone="outline" onClick={() => go("contact")}>
             Get in touch
