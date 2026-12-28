@@ -313,4 +313,5 @@ export const CONTACT = {
   phone: "+263 780 800 757",
   email: "sales@calveloenterprises.com",
   address: "41 Leopold Takawira Avenue",
+  whatsapp: "https://wa.me/c/263779365818",
 };

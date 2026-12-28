@@ -11,6 +11,7 @@ export default function Button({
   href,
   target,
   rel,
+  type,
 }) {
   const base = {
     display: "inline-flex",
@@ -39,6 +40,7 @@ export default function Button({
       href={href}
       target={target}
       rel={rel}
+      type={href ? undefined : type || "button"}
       className="foc"
       style={{
         ...base,

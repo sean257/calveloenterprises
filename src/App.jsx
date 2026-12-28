@@ -19,6 +19,7 @@ import CyberSecurity from "./pages/CyberSecurity";
 import CaseStudies from "./pages/CaseStudies";
 import { HAS_CASE_STUDIES } from "./caseStudies";
 import BookCallButton from "./components/BookCallButton";
+import { CONTACT } from "./data";
 
 const PAGE_TO_PATH = {
   home: "/",
@@ -379,7 +380,7 @@ export default function App() {
       <Footer setPage={updatePage} />
 
       <a
-        href="https://wa.me/c/263779365818"
+        href={CONTACT.whatsapp}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
