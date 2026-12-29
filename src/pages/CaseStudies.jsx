@@ -5,6 +5,8 @@ import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import SectionLabel from "../components/SectionLabel";
 import Button from "../components/Button";
 import { CaseStudyDetail } from "../components/CaseStudyCard";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import heroCaseStudies from "../assets/photos/hero-1542744173-8e7e53415bb0.webp";
 
 export default function CaseStudies({ setPage }) {
   // Support links straight to one case study, e.g. /case-studies#construction-procurement
@@ -16,7 +18,7 @@ export default function CaseStudies({ setPage }) {
 
   return (
     <>
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={[{ src: heroCaseStudies, position: "70% center" }]}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
             as="h1"

@@ -9,6 +9,7 @@ import photo1516321318423_f06f85e504b3 from "../assets/photos/unsplash-151632131
 import photo1522202176988_66273c2fd55f from "../assets/photos/unsplash-1522202176988-66273c2fd55f.webp";
 import photo1531482615713_2afd69097998 from "../assets/photos/unsplash-1531482615713-2afd69097998.webp";
 import photo1555066931_4365d14bab8c from "../assets/photos/unsplash-1555066931-4365d14bab8c.webp";
+import heroDigital from "../assets/photos/hero-1518770660439-4636190af475.webp";
 
 const TRANSFORMATION_OFFERINGS = [
   {
@@ -117,7 +118,7 @@ export default function DigitalTransformation({ setPage }) {
 
   return (
     <>
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={[{ src: heroDigital }]}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
             as="h1"

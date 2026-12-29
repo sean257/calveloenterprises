@@ -5,6 +5,8 @@ import SectionLabel from "../components/SectionLabel";
 import Button from "../components/Button";
 import BookCallButton from "../components/BookCallButton";
 import { Diamond, NodeList } from "../components/Icons";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import heroServices from "../assets/photos/hero-1556761175-b413da4baf72.webp";
 
 export default function Services({ setPage }) {
   const navigate = (id) => {
@@ -22,7 +24,7 @@ export default function Services({ setPage }) {
 
   return (
     <>
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={[{ src: heroServices }]}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
             as="h1"

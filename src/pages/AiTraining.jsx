@@ -23,6 +23,7 @@ import photo1552664730_d307ca884978 from "../assets/photos/unsplash-1552664730-d
 import photo1558494949_ef010cbdcc31 from "../assets/photos/unsplash-1558494949-ef010cbdcc31.webp";
 import photo1586528116311_ad8dd3c8310d from "../assets/photos/unsplash-1586528116311-ad8dd3c8310d.webp";
 import photo1611162616305_c69b3fa7fbe0 from "../assets/photos/unsplash-1611162616305-c69b3fa7fbe0.webp";
+import heroAiTraining from "../assets/photos/hero-1524178232363-1fb2b075b655.webp";
 
 const TRAINING_COURSES = [
   {
@@ -662,7 +663,7 @@ export default function AiTraining({ setPage }) {
 
   return (
     <>
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={[{ src: heroAiTraining }]}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
             as="h1"

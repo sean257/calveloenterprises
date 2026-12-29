@@ -9,6 +9,8 @@ import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import Button from "../components/Button";
 import { Diamond, IconTile } from "../components/Icons";
 import SectionLabel from "../components/SectionLabel";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import heroCyber from "../assets/photos/hero-1614064641938-3bbee52942c7.webp";
 
 const PACKAGE_ARTWORK = {
   Essentials: { Icon: LockKeyhole, color: C.teal, tone: "teal", label: "Account protection" },
@@ -37,7 +39,7 @@ export default function CyberSecurity({ setPage }) {
 
   return (
     <>
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={[{ src: heroCyber, position: "70% center" }]}>
         <div
           style={{
             maxWidth: 1180,

@@ -3,6 +3,8 @@ import { C } from "../theme";
 import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import SectionLabel from "../components/SectionLabel";
 import Button from "../components/Button";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import heroFaq from "../assets/photos/hero-1559136555-9303baea8ebd.webp";
 
 const FAQ_ITEMS = [
   {
@@ -45,7 +47,7 @@ export default function Faq({ setPage }) {
 
   return (
     <>
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={[{ src: heroFaq }]}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
             as="h1"

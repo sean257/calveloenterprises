@@ -3,11 +3,13 @@ import { INDUSTRIES } from "../data";
 import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import SectionLabel from "../components/SectionLabel";
 import { Diamond } from "../components/Icons";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import heroIndustries from "../assets/photos/hero-1494412574643-ff11b0a5c1c3.webp";
 
 export default function Industries() {
   return (
     <>
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={[{ src: heroIndustries }]}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
             as="h1"
