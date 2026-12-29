@@ -1,11 +1,12 @@
 import { C } from "../theme";
 import Eyebrow from "./Eyebrow";
 
-export default function SectionLabel({ eyebrow, title, sub, dark }) {
+// `as`: heading level; use "h1" for the title at the top of a page.
+export default function SectionLabel({ eyebrow, title, sub, dark, as: Heading = "h2" }) {
   return (
     <div style={{ maxWidth: 640 }}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2
+      <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
+      <Heading
         className="font-display"
         style={{
           fontSize: "clamp(32px,4.5vw,46px)",
@@ -16,7 +17,7 @@ export default function SectionLabel({ eyebrow, title, sub, dark }) {
         }}
       >
         {title}
-      </h2>
+      </Heading>
       {sub && (
         <p
           className="font-body"

@@ -3,13 +3,19 @@ import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import SectionLabel from "../components/SectionLabel";
 import Button from "../components/Button";
 import BookCallButton from "../components/BookCallButton";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import photo1460925895917_afdab827c52f from "../assets/photos/unsplash-1460925895917-afdab827c52f.webp";
+import photo1516321318423_f06f85e504b3 from "../assets/photos/unsplash-1516321318423-f06f85e504b3.webp";
+import photo1522202176988_66273c2fd55f from "../assets/photos/unsplash-1522202176988-66273c2fd55f.webp";
+import photo1531482615713_2afd69097998 from "../assets/photos/unsplash-1531482615713-2afd69097998.webp";
+import photo1555066931_4365d14bab8c from "../assets/photos/unsplash-1555066931-4365d14bab8c.webp";
 
 const TRANSFORMATION_OFFERINGS = [
   {
     title: "Business Process Automation & Workflow Redesign",
     badge: "CORE SERVICE",
     image:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
+      photo1522202176988_66273c2fd55f,
     builtFor:
       "Operations teams, administrators, and organizations struggling with manual processes and inefficiency.",
     offerings: [
@@ -23,7 +29,7 @@ const TRANSFORMATION_OFFERINGS = [
     title: "Digital Operating Model & Cloud Migration",
     badge: "CORE SERVICE",
     image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+      photo1516321318423_f06f85e504b3,
     builtFor:
       "Enterprises ready to move infrastructure and operations to the cloud for greater scalability.",
     offerings: [
@@ -37,7 +43,7 @@ const TRANSFORMATION_OFFERINGS = [
     title: "AI Integration & Technology Enablement",
     badge: "CORE SERVICE",
     image:
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80",
+      photo1531482615713_2afd69097998,
     builtFor:
       "Leadership and innovation teams ready to embed AI into products, operations, and customer experience.",
     offerings: [
@@ -54,7 +60,7 @@ const BUILD_LAUNCH_LICENSE_SERVICES = [
     title: "Web Development",
     badge: "WEB",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+      photo1460925895917_afdab827c52f,
     offerings: [
       "Business Websites",
       "E-commerce Stores",
@@ -68,7 +74,7 @@ const BUILD_LAUNCH_LICENSE_SERVICES = [
     title: "Software Development",
     badge: "SOFTWARE",
     image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+      photo1555066931_4365d14bab8c,
     offerings: [
       "Custom Business Software",
       "Mobile Applications",
@@ -82,7 +88,7 @@ const BUILD_LAUNCH_LICENSE_SERVICES = [
     title: "Software Licensing",
     badge: "LICENSES",
     image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+      photo1516321318423_f06f85e504b3,
     offerings: [
       "Microsoft 365 Licensing",
       "Google Workspace Licensing",
@@ -114,6 +120,7 @@ export default function DigitalTransformation({ setPage }) {
       <AnimatedDarkSection>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
+            as="h1"
             dark
             eyebrow="Digital Transformation"
             title="Turn process friction into smooth, scalable growth."
@@ -156,6 +163,8 @@ export default function DigitalTransformation({ setPage }) {
                 >
                   <img
                     src={service.image}
+                    loading="lazy"
+                    decoding="async"
                     alt={service.title}
                     style={{
                       position: "absolute",
@@ -188,19 +197,19 @@ export default function DigitalTransformation({ setPage }) {
                         marginBottom: 12,
                       }}
                     >
-                      <h3
+                      <h2
                         className="font-display"
                         style={{ fontWeight: 700, fontSize: 18, color: C.ink, margin: 0 }}
                       >
                         {service.title}
-                      </h3>
+                      </h2>
                       <span
                         className="font-mono"
                         style={{
                           fontSize: 10,
                           fontWeight: 700,
                           letterSpacing: "0.12em",
-                          color: C.teal,
+                          color: C.tealDeep,
                           whiteSpace: "nowrap",
                           padding: "4px 10px",
                           border: `1px solid ${C.teal}`,
@@ -287,7 +296,7 @@ export default function DigitalTransformation({ setPage }) {
                 border: `1px solid rgba(76,175,175,0.18)`,
               }}
             >
-              <h3
+              <h2
                 className="font-display"
                 style={{
                   fontSize: "clamp(28px, 4vw, 40px)",
@@ -297,7 +306,7 @@ export default function DigitalTransformation({ setPage }) {
                 }}
               >
                 Build it. Launch it. License it.
-              </h3>
+              </h2>
               <p className="font-body" style={{ fontSize: 15, color: C.text, margin: 0, maxWidth: 760, lineHeight: 1.7 }}>
                 Once your processes are mapped, we can build the website or software you need and supply the licenses to run it.
               </p>
@@ -336,6 +345,8 @@ export default function DigitalTransformation({ setPage }) {
                   >
                     <img
                       src={service.image}
+                      loading="lazy"
+                      decoding="async"
                       alt={service.title}
                       style={{
                         position: "absolute",
@@ -357,7 +368,7 @@ export default function DigitalTransformation({ setPage }) {
                         gap: 12,
                       }}
                     >
-                      <h4
+                      <h3
                         className="font-display"
                         style={{
                           fontSize: 18,
@@ -368,7 +379,7 @@ export default function DigitalTransformation({ setPage }) {
                         }}
                       >
                         {service.title}
-                      </h4>
+                      </h3>
                       <span
                         className="font-mono"
                         style={{
@@ -449,7 +460,7 @@ export default function DigitalTransformation({ setPage }) {
             >
               Ready to transform your operations?
             </p>
-            <h3
+            <h2
               className="font-display"
               style={{
                 fontSize: "clamp(28px, 4vw, 38px)",
@@ -459,7 +470,7 @@ export default function DigitalTransformation({ setPage }) {
               }}
             >
               Build a smarter digital foundation for growth.
-            </h3>
+            </h2>
             <Button tone="gold" onClick={() => go("contact")}>
               Start Your Transformation
             </Button>

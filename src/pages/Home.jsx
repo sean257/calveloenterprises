@@ -6,6 +6,8 @@ import SectionLabel from "../components/SectionLabel";
 import Button from "../components/Button";
 import BridgeGraphic from "../components/BridgeGraphic";
 import { Diamond, Chip, NodeList } from "../components/Icons";
+import { CaseStudySummary } from "../components/CaseStudyCard";
+import { VISIBLE_CASE_STUDIES } from "../caseStudies";
 
 export default function Home({ setPage }) {
   const go = (id) => {
@@ -30,7 +32,7 @@ export default function Home({ setPage }) {
           className="rgrid"
         >
           <div className="rise">
-            <Eyebrow>From strategy to solution</Eyebrow>
+            <Eyebrow dark>From strategy to solution</Eyebrow>
             <h1
               className="font-display"
               style={{
@@ -243,6 +245,44 @@ export default function Home({ setPage }) {
           </div>
         </div>
       </section>
+
+      {/* CASE STUDIES TEASER (hidden until a case study is published) */}
+      {VISIBLE_CASE_STUDIES.length > 0 && (
+        <section style={{ background: C.white }}>
+          <div style={{ maxWidth: 1180, margin: "0 auto", padding: "84px 24px" }}>
+            <div style={{ marginBottom: 44 }}>
+              <SectionLabel eyebrow="Our work" title="Results our clients can measure." />
+            </div>
+            <div
+              style={{
+                "--rg-base": "1fr",
+                "--rg-md": "repeat(2,1fr)",
+                "--rg-lg": "repeat(3,1fr)",
+                "--rg-gap": "20px",
+              }}
+              className="rgrid"
+            >
+              {VISIBLE_CASE_STUDIES.slice(0, 3).map((study, i) => (
+                <CaseStudySummary
+                  key={study.id}
+                  study={study}
+                  index={i}
+                  onClick={() => {
+                    setPage("case-studies");
+                    // The Case Studies page scrolls to this anchor once it has loaded.
+                    window.history.replaceState(null, "", `/case-studies#${study.id}`);
+                  }}
+                />
+              ))}
+            </div>
+            <div style={{ marginTop: 32 }}>
+              <Button tone="dark" onClick={() => go("case-studies")}>
+                See all case studies
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* PROCESS */}
       <section style={{ background: C.paper }}>

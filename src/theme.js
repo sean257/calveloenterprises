@@ -3,7 +3,7 @@ export const C = {
   ink2: "#0F2545",
   navy: "#123057",
   teal: "#16B8A6",
-  tealDeep: "#0E9184",
+  tealDeep: "#0A7268", // dark enough to pass WCAG AA (4.5:1) as text on paper and white
   gold: "#F0A83C",
   goldDeep: "#D98F27",
   violet: "#8B7CF0",

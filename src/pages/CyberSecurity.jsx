@@ -7,13 +7,13 @@ import {
 } from "../cybersecurity";
 import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import Button from "../components/Button";
-import { Diamond } from "../components/Icons";
+import { Diamond, IconTile } from "../components/Icons";
 import SectionLabel from "../components/SectionLabel";
 
 const PACKAGE_ARTWORK = {
-  Essentials: { Icon: LockKeyhole, color: C.teal, label: "Account protection" },
-  Business: { Icon: ShieldCheck, color: C.gold, label: "Managed security" },
-  Advanced: { Icon: Radar, color: C.violet, label: "Continuous monitoring" },
+  Essentials: { Icon: LockKeyhole, color: C.teal, tone: "teal", label: "Account protection" },
+  Business: { Icon: ShieldCheck, color: C.gold, tone: "gold", label: "Managed security" },
+  Advanced: { Icon: Radar, color: C.violet, tone: "violet", label: "Continuous monitoring" },
 };
 
 export default function CyberSecurity({ setPage }) {
@@ -170,7 +170,7 @@ export default function CyberSecurity({ setPage }) {
             }}
           >
             {CYBER_SECURITY_PACKAGES.map((plan) => {
-              const { Icon: PackageIcon, color, label } = PACKAGE_ARTWORK[plan.name];
+              const { Icon: PackageIcon, color, tone, label } = PACKAGE_ARTWORK[plan.name];
               return (
                 <article
                   key={plan.name}
@@ -231,21 +231,8 @@ export default function CyberSecurity({ setPage }) {
                         opacity: 0.35,
                       }}
                     />
-                    <div
-                      style={{
-                        width: 74,
-                        height: 74,
-                        borderRadius: 22,
-                        display: "grid",
-                        placeItems: "center",
-                        color,
-                        background: hexToRgba(C.ink, 0.72),
-                        border: `1px solid ${hexToRgba(color, 0.55)}`,
-                        boxShadow: `0 0 36px ${hexToRgba(color, 0.28)}`,
-                        zIndex: 1,
-                      }}
-                    >
-                      <PackageIcon size={38} strokeWidth={1.7} />
+                    <div style={{ zIndex: 1 }}>
+                      <IconTile Icon={PackageIcon} tone={tone} size={74} />
                     </div>
                     <span
                       className="font-mono"
@@ -363,8 +350,9 @@ export default function CyberSecurity({ setPage }) {
               >
                 <img
                   src={service.image}
-                  alt={service.imageAlt}
                   loading="lazy"
+                  decoding="async"
+                  alt={service.imageAlt}
                   style={{
                     display: "block",
                     width: "100%",

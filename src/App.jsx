@@ -1,27 +1,34 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { MessageSquareText, MessageCircle } from "lucide-react";
 import { C } from "./theme";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import Services from "./pages/Services";
-import Industries from "./pages/Industries";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Privacy from "./pages/Privacy";
-import Terms from "./pages/Terms";
-import Faq from "./pages/Faq";
-import AiTraining from "./pages/AiTraining";
-import BusinessDevelopment from "./pages/BusinessDevelopment";
-import DigitalTransformation from "./pages/DigitalTransformation";
-import WebDevelopment from "./pages/WebDevelopment";
-import CyberSecurity from "./pages/CyberSecurity";
+import { HAS_CASE_STUDIES } from "./caseStudies";
 import BookCallButton from "./components/BookCallButton";
+import { CONTACT } from "./data";
+
+// Home loads with the app; every other page downloads only when it is visited.
+const Services = lazy(() => import("./pages/Services"));
+const Industries = lazy(() => import("./pages/Industries"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Faq = lazy(() => import("./pages/Faq"));
+const AiTraining = lazy(() => import("./pages/AiTraining"));
+const BusinessDevelopment = lazy(() => import("./pages/BusinessDevelopment"));
+const DigitalTransformation = lazy(() => import("./pages/DigitalTransformation"));
+const WebDevelopment = lazy(() => import("./pages/WebDevelopment"));
+const CyberSecurity = lazy(() => import("./pages/CyberSecurity"));
+const CaseStudies = lazy(() => import("./pages/CaseStudies"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const PAGE_TO_PATH = {
   home: "/",
   services: "/services",
   industries: "/industries",
+  "case-studies": "/case-studies",
   about: "/about",
   faq: "/faq",
   "ai-training": "/ai-training",
@@ -106,6 +113,16 @@ const META = {
       "business solutions by industry Zimbabwe",
       "technology for SMEs Zimbabwe",
       "consulting for mining and agriculture Zimbabwe",
+    ],
+  },
+  "case-studies": {
+    title: "Case Studies | Calvelo Enterprises",
+    description:
+      "Anonymised case studies from Calvelo Enterprises: the business and technology challenges our clients faced, what we did, and the results.",
+    keywords: [
+      "business consulting case studies Zimbabwe",
+      "digital transformation results",
+      "technology solutions Harare",
     ],
   },
   about: {
@@ -212,6 +229,11 @@ const META = {
     description:
       "Read Calvelo’s privacy policy to understand how personal information is collected, used, protected, and managed on this website.",
   },
+  "not-found": {
+    title: "Page not found | Calvelo Enterprises",
+    description: "The page you were looking for could not be found.",
+    noindex: true,
+  },
   terms: {
     title: "Terms & Conditions | Calvelo",
     description:
@@ -223,6 +245,9 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Calvelo Enterprises",
+  url: SITE_URL,
+  logo: `${SITE_URL}/apple-touch-icon.png`,
+  image: `${SITE_URL}/og-image.jpg`,
   description:
     "Calvelo Enterprises provides business consulting, digital transformation, and technology solutions to support organizational growth and operational efficiency.",
   areaServed: ["Zimbabwe", "Regional markets"],
@@ -238,9 +263,12 @@ const localBusinessSchema = {
 
 export default function App() {
   const getPageFromPath = () => {
-    const pathname = window.location.pathname;
+    // Treat "/about/" like "/about"
+    const pathname = window.location.pathname.replace(/(.)\/+$/, "$1");
     if (pathname === "/") return "home";
-    return PATH_TO_PAGE[pathname] || "home";
+    const found = PATH_TO_PAGE[pathname];
+    if (found === "case-studies" && !HAS_CASE_STUDIES) return "home";
+    return found || "not-found";
   };
 
   const [page, setPage] = useState(() => getPageFromPath());
@@ -285,14 +313,31 @@ export default function App() {
       keywordsTag?.remove();
     }
 
-    const canonicalUrl = `${SITE_URL}${PAGE_TO_PATH[page] || "/"}`;
-    let canonicalTag = document.querySelector('link[rel="canonical"]');
-    if (!canonicalTag) {
-      canonicalTag = document.createElement("link");
-      canonicalTag.rel = "canonical";
-      document.head.appendChild(canonicalTag);
+    // Unknown URLs: ask search engines not to index them, and give them no canonical URL
+    let robotsTag = document.querySelector('meta[name="robots"]');
+    if (meta.noindex) {
+      if (!robotsTag) {
+        robotsTag = document.createElement("meta");
+        robotsTag.name = "robots";
+        document.head.appendChild(robotsTag);
+      }
+      robotsTag.setAttribute("content", "noindex");
+    } else {
+      robotsTag?.remove();
     }
-    canonicalTag.setAttribute("href", canonicalUrl);
+
+    const canonicalUrl = `${SITE_URL}${PAGE_TO_PATH[page] || window.location.pathname}`;
+    let canonicalTag = document.querySelector('link[rel="canonical"]');
+    if (meta.noindex) {
+      canonicalTag?.remove();
+    } else {
+      if (!canonicalTag) {
+        canonicalTag = document.createElement("link");
+        canonicalTag.rel = "canonical";
+        document.head.appendChild(canonicalTag);
+      }
+      canonicalTag.setAttribute("href", canonicalUrl);
+    }
 
     [
       ["og:url", "property", canonicalUrl],
@@ -325,94 +370,105 @@ export default function App() {
 
   return (
     <div className="font-body" style={{ background: C.navy, minHeight: "100vh" }}>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Nav page={page} setPage={updatePage} />
-      {page === "home" && <Home setPage={updatePage} />}
-      {page === "services" && <Services setPage={updatePage} />}
-      {page === "industries" && <Industries setPage={updatePage} />}
-      {page === "about" && <About setPage={updatePage} />}
-      {page === "faq" && <Faq setPage={updatePage} />}
-      {page === "ai-training" && <AiTraining setPage={updatePage} />}
-      {page === "business-development" && <BusinessDevelopment setPage={updatePage} />}
-      {page === "digital-transformation" && <DigitalTransformation setPage={updatePage} />}
-      {page === "web-development" && <WebDevelopment setPage={updatePage} />}
-      {page === "cyber-security" && <CyberSecurity setPage={updatePage} />}
-      {page === "contact" && <Contact />}
-      {page === "privacy" && <Privacy />}
-      {page === "terms" && <Terms />}
-      <section style={{ background: C.paper, padding: "32px 24px" }}>
-        <div
-          style={{
-            maxWidth: 1180,
-            margin: "0 auto",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: 20,
-          }}
-        >
-          <p
-            className="font-display"
-            style={{ color: C.ink, fontSize: 20, fontWeight: 600, margin: 0 }}
+      <main id="main-content" tabIndex={-1} style={{ outline: "none" }}>
+        <Suspense fallback={<div style={{ minHeight: "70vh", background: C.ink }} />}>
+          {page === "home" && <Home setPage={updatePage} />}
+          {page === "services" && <Services setPage={updatePage} />}
+          {page === "industries" && <Industries setPage={updatePage} />}
+          {page === "case-studies" && HAS_CASE_STUDIES && <CaseStudies setPage={updatePage} />}
+          {page === "about" && <About setPage={updatePage} />}
+          {page === "faq" && <Faq setPage={updatePage} />}
+          {page === "ai-training" && <AiTraining setPage={updatePage} />}
+          {page === "business-development" && <BusinessDevelopment setPage={updatePage} />}
+          {page === "digital-transformation" && <DigitalTransformation setPage={updatePage} />}
+          {page === "web-development" && <WebDevelopment setPage={updatePage} />}
+          {page === "cyber-security" && <CyberSecurity setPage={updatePage} />}
+          {page === "contact" && <Contact />}
+          {page === "privacy" && <Privacy />}
+          {page === "terms" && <Terms />}
+          {page === "not-found" && <NotFound setPage={updatePage} />}
+        </Suspense>
+        <section style={{ background: C.paper, padding: "32px 24px" }}>
+          <div
+            style={{
+              maxWidth: 1180,
+              margin: "0 auto",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: 20,
+            }}
           >
-            Have a project in mind? Let's talk.
-          </p>
-          <BookCallButton />
-        </div>
-      </section>
+            <p
+              className="font-display"
+              style={{ color: C.ink, fontSize: 20, fontWeight: 600, margin: 0 }}
+            >
+              Have a project in mind? Let's talk.
+            </p>
+            <BookCallButton />
+          </div>
+        </section>
+      </main>
       <Footer setPage={updatePage} />
 
-      <a
-        href="https://wa.me/c/263779365818"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat on WhatsApp"
-        style={{
-          position: "fixed",
-          right: 22,
-          bottom: 96,
-          width: 58,
-          height: 58,
-          borderRadius: "50%",
-          border: "none",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "linear-gradient(135deg, #25D366, #1DAE5A)",
-          color: "white",
-          boxShadow: "0 14px 30px rgba(37, 211, 102, 0.3)",
-          zIndex: 100,
-          cursor: "pointer",
-          textDecoration: "none",
-        }}
-      >
-        <MessageCircle size={24} />
-      </a>
+      <aside aria-label="Quick contact">
+        <a
+          href={CONTACT.whatsapp}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat on WhatsApp"
+          style={{
+            position: "fixed",
+            right: 22,
+            bottom: 96,
+            width: 58,
+            height: 58,
+            borderRadius: "50%",
+            border: "none",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "linear-gradient(135deg, #25D366, #1DAE5A)",
+            color: "white",
+            boxShadow: "0 14px 30px rgba(37, 211, 102, 0.3)",
+            zIndex: 100,
+            cursor: "pointer",
+            textDecoration: "none",
+          }}
+        >
+          <MessageCircle size={24} />
+        </a>
 
-      <button
-        type="button"
-        aria-label="Open FAQ bot"
-        onClick={() => updatePage("faq")}
-        style={{
-          position: "fixed",
-          right: 22,
-          bottom: 22,
-          width: 58,
-          height: 58,
-          borderRadius: "50%",
-          border: "none",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "linear-gradient(135deg, #16B8A6, #0E9184)",
-          color: "white",
-          boxShadow: "0 14px 30px rgba(22, 184, 166, 0.3)",
-          zIndex: 100,
-          cursor: "pointer",
-        }}
-      >
-        <MessageSquareText size={24} />
-      </button>
+        <button
+          type="button"
+          aria-label="Open FAQ bot"
+          onClick={() => updatePage("faq")}
+          style={{
+            position: "fixed",
+            right: 22,
+            bottom: 22,
+            width: 58,
+            height: 58,
+            borderRadius: "50%",
+            border: "none",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "linear-gradient(135deg, #16B8A6, #0E9184)",
+            color: "white",
+            boxShadow: "0 14px 30px rgba(22, 184, 166, 0.3)",
+            zIndex: 100,
+            cursor: "pointer",
+          }}
+        >
+          <MessageSquareText size={24} />
+        </button>
+      </aside>
     </div>
   );
 }
