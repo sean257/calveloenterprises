@@ -1,11 +1,15 @@
 import { C, hexToRgba } from "../theme";
 import NeuralBackground from "./NeuralBackground";
+import HeroSlideshow from "./HeroSlideshow";
 
-export default function AnimatedDarkSection({ children }) {
+// images (optional): photos that rotate under the animated network pattern,
+// tinted to the brand navy and faded behind the text on the left.
+export default function AnimatedDarkSection({ children, images }) {
   return (
     <section
       style={{ background: C.ink, color: C.white, position: "relative", overflow: "hidden" }}
     >
+      {images?.length > 0 && <HeroSlideshow images={images} />}
       <div
         aria-hidden="true"
         className="hero-bg-glow"
@@ -23,7 +27,8 @@ export default function AnimatedDarkSection({ children }) {
         className="hero-bg-sheen"
         style={{
           position: "absolute",
-          inset: 0,
+          // Wider than the section so its slow drift (sheenShift) never shows an edge.
+          inset: "-2% -4%",
           background: `linear-gradient(100deg, ${C.ink} 0%, rgba(10,27,51,0.86) 38%, rgba(10,27,51,0.5) 70%, rgba(10,27,51,0.3) 100%)`,
         }}
       />

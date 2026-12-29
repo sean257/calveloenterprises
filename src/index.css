@@ -253,3 +253,17 @@ textarea {
   .icon-tile, .icon-tile__rim { transition: none; }
   :where(a, button, .rgrid > *):hover .icon-tile--lift { transform: none; }
 }
+
+/* Hero background photos (src/components/HeroSlideshow.jsx) */
+.hero-slide {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; filter: saturate(0.7) contrast(1.05);
+  transform: scale(1); transition: opacity 1.5s ease, transform 0s linear 1.5s;
+}
+.hero-slide--active {
+  opacity: 0.42; transform: scale(1.08);
+  transition: opacity 1.5s ease, transform var(--slide-ms, 7500ms) linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide, .hero-slide--active { transition: none; transform: none; }
+}
