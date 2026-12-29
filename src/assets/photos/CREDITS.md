@@ -34,3 +34,6 @@ disappear. The named photos are 800×533 WebP; the `unsplash-*` photos are 900×
 | unsplash-1563013544-824ae1b704d3.webp | Cyber Security | https://images.unsplash.com/photo-1563013544-824ae1b704d3 |
 | unsplash-1586528116311-ad8dd3c8310d.webp | AI & Applied Training | https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d |
 | unsplash-1611162616305-c69b3fa7fbe0.webp | AI & Applied Training | https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0 |
+| hero-1573164713988-8665fc963095.webp | Home: hero background (1600×900) | https://images.unsplash.com/photo-1573164713988-8665fc963095 |
+| hero-1486406146926-c627a92ad1ab.webp | Home: hero background (1600×900) | https://images.unsplash.com/photo-1486406146926-c627a92ad1ab |
+| hero-1451187580459-43490279c0fa.webp | Home: hero background (1600×900) | https://images.unsplash.com/photo-1451187580459-43490279c0fa |

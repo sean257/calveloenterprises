@@ -8,6 +8,16 @@ import BridgeGraphic from "../components/BridgeGraphic";
 import { Diamond, Chip, NodeList } from "../components/Icons";
 import { CaseStudySummary } from "../components/CaseStudyCard";
 import { VISIBLE_CASE_STUDIES } from "../caseStudies";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import heroTech from "../assets/photos/hero-1573164713988-8665fc963095.webp";
+import heroTowers from "../assets/photos/hero-1486406146926-c627a92ad1ab.webp";
+import heroEarth from "../assets/photos/hero-1451187580459-43490279c0fa.webp";
+
+const HERO_IMAGES = [
+  { src: heroTech, position: "70% center" },
+  { src: heroTowers },
+  { src: heroEarth },
+];
 
 export default function Home({ setPage }) {
   const go = (id) => {
@@ -18,7 +28,7 @@ export default function Home({ setPage }) {
   return (
     <>
       {/* HERO */}
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={HERO_IMAGES}>
         <div
           style={{
             maxWidth: 1180,
