@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 // each for `interval` ms with a slow zoom. Visitors who ask for reduced
 // motion see the first photo only. A photo is loaded only when it is about
 // to be shown, so the page starts by downloading just the first one.
-export default function HeroSlideshow({ images, interval = 6000 }) {
+export default function HeroSlideshow({ images, interval = 8000 }) {
   const [index, setIndex] = useState(0);
   const [loaded, setLoaded] = useState(1);
 

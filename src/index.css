@@ -262,7 +262,7 @@ textarea {
 }
 .hero-slide--active {
   opacity: 0.42; transform: scale(1.08);
-  transition: opacity 1.5s ease, transform var(--slide-ms, 7500ms) linear;
+  transition: opacity 1.5s ease, transform var(--slide-ms, 9500ms) linear;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide, .hero-slide--active { transition: none; transform: none; }
