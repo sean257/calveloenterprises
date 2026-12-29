@@ -7,6 +7,7 @@ import BookCallButton from "../components/BookCallButton";
 import growthStrategyImg from "../assets/photos/growth-strategy.webp";
 import salesExcellenceImg from "../assets/photos/sales-excellence.webp";
 import partnershipsImg from "../assets/photos/partnerships.webp";
+import heroBusinessDev from "../assets/photos/hero-1556761175-5973dc0f32e7.webp";
 
 const SERVICE_OFFERINGS = [
   {
@@ -66,7 +67,7 @@ export default function BusinessDevelopment({ setPage }) {
 
   return (
     <>
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={[{ src: heroBusinessDev }]}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
             as="h1"

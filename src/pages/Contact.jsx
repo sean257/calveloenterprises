@@ -6,6 +6,8 @@ import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import SectionLabel from "../components/SectionLabel";
 import Button from "../components/Button";
 import { Diamond } from "../components/Icons";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import heroContact from "../assets/photos/hero-1573165231977-3f0e27806045.webp";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -148,7 +150,7 @@ export default function Contact() {
 
   return (
     <>
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={[{ src: heroContact }]}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
             as="h1"

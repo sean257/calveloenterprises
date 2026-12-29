@@ -37,3 +37,14 @@ disappear. The named photos are 800×533 WebP; the `unsplash-*` photos are 900×
 | hero-1573164713988-8665fc963095.webp | Home: hero background (1600×900) | https://images.unsplash.com/photo-1573164713988-8665fc963095 |
 | hero-1486406146926-c627a92ad1ab.webp | Home: hero background (1600×900) | https://images.unsplash.com/photo-1486406146926-c627a92ad1ab |
 | hero-1451187580459-43490279c0fa.webp | Home: hero background (1600×900) | https://images.unsplash.com/photo-1451187580459-43490279c0fa |
+| hero-1556761175-b413da4baf72.webp | Services: top section background | https://images.unsplash.com/photo-1556761175-b413da4baf72 |
+| hero-1521737604893-d14cc237f11d.webp | About: top section background | https://images.unsplash.com/photo-1521737604893-d14cc237f11d |
+| hero-1494412574643-ff11b0a5c1c3.webp | Industries: top section background | https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3 |
+| hero-1542744173-8e7e53415bb0.webp | Case Studies: top section background | https://images.unsplash.com/photo-1542744173-8e7e53415bb0 |
+| hero-1573165231977-3f0e27806045.webp | Contact: top section background | https://images.unsplash.com/photo-1573165231977-3f0e27806045 |
+| hero-1559136555-9303baea8ebd.webp | FAQ: top section background | https://images.unsplash.com/photo-1559136555-9303baea8ebd |
+| hero-1518770660439-4636190af475.webp | Digital Transformation: top section background | https://images.unsplash.com/photo-1518770660439-4636190af475 |
+| hero-1614064641938-3bbee52942c7.webp | Cyber Security: top section background | https://images.unsplash.com/photo-1614064641938-3bbee52942c7 |
+| hero-1524178232363-1fb2b075b655.webp | AI & Applied Training: top section background | https://images.unsplash.com/photo-1524178232363-1fb2b075b655 |
+| hero-1547658719-da2b51169166.webp | Web Development: top section background | https://images.unsplash.com/photo-1547658719-da2b51169166 |
+| hero-1556761175-5973dc0f32e7.webp | Business Development: top section background | https://images.unsplash.com/photo-1556761175-5973dc0f32e7 |

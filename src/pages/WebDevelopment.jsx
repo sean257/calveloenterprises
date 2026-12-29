@@ -17,6 +17,7 @@ import SectionLabel from "../components/SectionLabel";
 import photo1460925895917_afdab827c52f from "../assets/photos/unsplash-1460925895917-afdab827c52f.webp";
 import photo1498050108023_c5249f4df085 from "../assets/photos/unsplash-1498050108023-c5249f4df085.webp";
 import photo1556742049_0cfed4f6a45d from "../assets/photos/unsplash-1556742049-0cfed4f6a45d.webp";
+import heroWebDev from "../assets/photos/hero-1547658719-da2b51169166.webp";
 
 const WEB_SERVICES = [
   {
@@ -125,7 +126,7 @@ export default function WebDevelopment({ setPage }) {
 
   return (
     <>
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={[{ src: heroWebDev }]}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "72px 24px" }}>
           <SectionLabel
             as="h1"

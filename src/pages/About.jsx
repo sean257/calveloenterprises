@@ -6,6 +6,8 @@ import Eyebrow from "../components/Eyebrow";
 import Button from "../components/Button";
 import { Diamond, Chip } from "../components/Icons";
 import { Check } from "lucide-react";
+// Self-hosted Unsplash photos; see src/assets/photos/CREDITS.md
+import heroAbout from "../assets/photos/hero-1521737604893-d14cc237f11d.webp";
 
 export default function About({ setPage }) {
   const go = (id) => {
@@ -14,7 +16,7 @@ export default function About({ setPage }) {
   };
   return (
     <>
-      <AnimatedDarkSection>
+      <AnimatedDarkSection images={[{ src: heroAbout }]}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 24px 56px" }}>
           <SectionLabel
             as="h1"
