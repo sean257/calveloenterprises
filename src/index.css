@@ -243,3 +243,13 @@ textarea {
 .skip-link:focus {
   top: 12px;
 }
+
+/* Icon tiles (src/components/Icons.jsx): glow, and lift when their card is hovered */
+.icon-tile__rim { box-shadow: 0 12px 26px -8px var(--tile-glow); transition: box-shadow .3s ease; }
+.icon-tile { transition: transform .3s ease; }
+:where(a, button, .rgrid > *):hover .icon-tile--lift { transform: translateY(-3px) rotate(-4deg); }
+:where(a, button, .rgrid > *):hover .icon-tile--lift .icon-tile__rim { box-shadow: 0 16px 34px -6px var(--tile-glow-strong); }
+@media (prefers-reduced-motion: reduce) {
+  .icon-tile, .icon-tile__rim { transition: none; }
+  :where(a, button, .rgrid > *):hover .icon-tile--lift { transform: none; }
+}

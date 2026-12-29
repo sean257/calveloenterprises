@@ -1,4 +1,5 @@
-import { C } from "../theme";
+import { C, toneAt } from "../theme";
+import { IconTile } from "../components/Icons";
 import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import SectionLabel from "../components/SectionLabel";
 import Button from "../components/Button";
@@ -775,27 +776,7 @@ export default function AiTraining({ setPage }) {
                     e.currentTarget.style.boxShadow = "none";
                   }}
                 >
-                  {/* Icon Container */}
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      width: 56,
-                      height: 56,
-                      borderRadius: 12,
-                      background: `linear-gradient(135deg, ${C.teal}30, ${C.cyan}20)`,
-                      border: `1px solid rgba(76, 175, 175, 0.4)`,
-                    }}
-                  >
-                    <Icon
-                      size={28}
-                      style={{
-                        color: C.teal,
-                        filter: "drop-shadow(0 0 8px rgba(76, 175, 175, 0.6))",
-                      }}
-                    />
-                  </div>
+                  <IconTile Icon={Icon} tone={toneAt(i)} size={56} />
 
                   {/* Title with Glow */}
                   <h3

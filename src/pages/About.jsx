@@ -5,7 +5,7 @@ import SectionLabel from "../components/SectionLabel";
 import Eyebrow from "../components/Eyebrow";
 import Button from "../components/Button";
 import { Diamond, Chip } from "../components/Icons";
-import { CheckCircle2 } from "lucide-react";
+import { Check } from "lucide-react";
 
 export default function About({ setPage }) {
   const go = (id) => {
@@ -100,7 +100,7 @@ export default function About({ setPage }) {
           >
             {WHY.map((w, i) => (
               <div key={i} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-                <Chip Icon={CheckCircle2} tone={toneAt(i)} size={30} />
+                <Chip Icon={Check} tone={toneAt(i)} size={30} />
                 <span className="font-body" style={{ fontSize: 15, color: C.text }}>
                   {w}
                 </span>

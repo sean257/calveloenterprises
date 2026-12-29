@@ -7,7 +7,8 @@ import {
   Sparkles,
   Headset,
 } from "lucide-react";
-import { C } from "../theme";
+import { C, toneAt } from "../theme";
+import { IconTile } from "../components/Icons";
 import AnimatedDarkSection from "../components/AnimatedDarkSection";
 import BookCallButton from "../components/BookCallButton";
 import Button from "../components/Button";
@@ -64,8 +65,7 @@ const WEB_SERVICES = [
 const WEB_PACKAGES = [
   {
     name: "Starter Website",
-    image:
-      photo1498050108023_c5249f4df085,
+    image: photo1498050108023_c5249f4df085,
     imageAlt: "Web development workspace with a laptop",
     description:
       "A strong online foundation for businesses that need a clear, professional web presence.",
@@ -78,8 +78,7 @@ const WEB_PACKAGES = [
   },
   {
     name: "Business Website",
-    image:
-      photo1460925895917_afdab827c52f,
+    image: photo1460925895917_afdab827c52f,
     imageAlt: "Business website analytics displayed on a screen",
     description:
       "A more complete website for organizations with multiple services, audiences, or lead journeys.",
@@ -93,8 +92,7 @@ const WEB_PACKAGES = [
   },
   {
     name: "E-commerce Store",
-    image:
-      photo1556742049_0cfed4f6a45d,
+    image: photo1556742049_0cfed4f6a45d,
     imageAlt: "Customer completing an online purchase",
     description: "An online storefront for businesses ready to present and sell products online.",
     features: [
@@ -162,7 +160,7 @@ export default function WebDevelopment({ setPage }) {
               marginTop: 32,
             }}
           >
-            {WEB_SERVICES.map(({ Icon, title, description }) => (
+            {WEB_SERVICES.map(({ Icon, title, description }, i) => (
               <article
                 key={title}
                 style={{
@@ -173,22 +171,8 @@ export default function WebDevelopment({ setPage }) {
                   minWidth: 0,
                 }}
               >
-                <div
-                  aria-hidden="true"
-                  style={{
-                    width: 54,
-                    height: 54,
-                    display: "grid",
-                    placeItems: "center",
-                    color: C.white,
-                    background: `linear-gradient(135deg, ${C.tealDeep}, ${C.ink2})`,
-                    border: `1px solid ${C.teal}80`,
-                    borderRadius: 16,
-                    boxShadow: `0 8px 20px ${C.teal}25`,
-                    marginBottom: 18,
-                  }}
-                >
-                  <Icon size={25} strokeWidth={1.8} />
+                <div style={{ marginBottom: 18 }}>
+                  <IconTile Icon={Icon} tone={toneAt(i)} size={56} />
                 </div>
                 <h2
                   className="font-display"
